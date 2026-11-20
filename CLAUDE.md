@@ -78,8 +78,8 @@ es gibt keine REST-Schnittstelle.
 - Der Fragenpool wächst nicht mehr automatisch nach einem Spiel. Neue Fragen werden ausschließlich
   lokal eingespielt: `server/questionPool.json` (git-/docker-ignoriert) ist eine Staging-Datei, die
   das ebenfalls lokale Skript `server/scripts/addQuestionsLocally.js` per eigenem, im Skript
-  eingetragenem Connection-String direkt in `questions` einspielt (`createdAt` und `addedAt` mit
-  demselben Datum) und danach wieder leert. Von Spielern eingereichte Fragen
+  eingetragenem Connection-String direkt in `questions` einspielt (mit `createdAt`) und danach
+  wieder leert. Von Spielern eingereichte Fragen
   (`submitQuestion` → `insertQuestions()`) landen ebenfalls direkt in `questions`.
   `plainQuestions.txt` im Repo-Root ist die ursprüngliche Rohtext-Quelle, aus der
   `questionPool.json` geparst wurde. Neue Fragen in `questionPool.json` müssen vorher gegen die
@@ -246,3 +246,11 @@ es gibt keine REST-Schnittstelle.
   Merkur in unserem Sonnensystem?" → 1). Nur wortgleiche oder inhaltlich identische Fragen mit derselben Antwort
   zählen als Duplikat.
 - Von der Aufteilung her sollen die meisten Fragen die Schwierigkeit 3,4,5 haben. Danach geht die Verteilung Pyramidenförmig.
+  Ziel-Verteilung pro Schwierigkeitsstufe (Anteil am gesamten Fragenpool):
+  1: 5 %, 2: 15 %, 3: 20 %, 4: 20 %, 5: 20 %, 6: 7,5 %, 7: 7,5 %, 8: 4 %, 9: 1 %
+  Beim Hinzufügen neuer Fragen muss sich der Pool dieser Verteilung annähern. Dafür vorher den aktuellen
+  Anteil pro Stufe berechnen und bevorzugt Stufen auffüllen, die unter ihrem Ziel liegen.
+- Themen-Deckel: Geografie-Fragen (Hauptstädte, Flüsse, Berge, Länder, Meere, Währungen, Flaggen usw.) dürfen
+  höchstens 20 % des gesamten Fragenpools ausmachen. Ist der Deckel erreicht oder überschritten, werden keine
+  neuen Geografie-Fragen hinzugefügt. Neue Fragen kommen dann aus anderen Themengebieten, bevorzugt aus denen
+  mit dem geringsten Anteil.

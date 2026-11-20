@@ -16,10 +16,8 @@ async function loadQuestions() {
 
 /**
  * Returns a copy of all cached questions.
- * @returns {Array<{_id: object, text: string, answers: string[], createdAt?: Date, addedAt: Date,
- * tolerance?: number}>} All cached questions. `createdAt` and `addedAt` are the same date for
- * questions inserted via `insertQuestions()` below; older questions can carry an earlier
- * `createdAt`. Questions whose correct answer
+ * @returns {Array<{_id: object, text: string, answers: string[], createdAt?: Date,
+ * tolerance?: number}>} All cached questions. Questions whose correct answer
  * (`answers[0]`) parses as a number and that carry a numeric `tolerance` are checked as a numeric range: an answer counts
  * as correct if it falls within `tolerance` of `answers[0]` (e.g. correct answer "206" with
  * `tolerance: 10` accepts 196-216) — see `hasNumericToleranceCheck()` in `roomManager.js`. Questions
@@ -34,10 +32,10 @@ function getAllQuestions() {
 
 /**
  * Inserts new question documents into the "questions" collection, stamping each with a fresh
- * `addedAt` and the same value as `createdAt`, and appends them to the in-memory cache so they can
- * be drawn by future rounds without a server restart.
+ * `createdAt`, and appends them to the in-memory cache so they can be drawn by future rounds
+ * without a server restart.
  * @param {Array<{text: string, answers: string[], tolerance?: number}>} newQuestions -
- *   The questions to add, without `_id`/`createdAt`/`addedAt` (all assigned here).
+ *   The questions to add, without `_id`/`createdAt` (both assigned here).
  * @returns {Promise<void>}
  */
 async function insertQuestions(newQuestions) {
@@ -46,11 +44,10 @@ async function insertQuestions(newQuestions) {
     }
 
     await mongoClient.connect();
-    const addedAt = new Date();
+    const creationDate = new Date();
     const questionDocuments = newQuestions.map((newQuestion) => ({
         ...newQuestion,
-        createdAt: addedAt,
-        addedAt: addedAt,
+        createdAt: creationDate,
     }));
 
     const insertResult = await mongoClient.db("derDummsteFliegt").collection("questions")
