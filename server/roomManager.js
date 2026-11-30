@@ -661,7 +661,8 @@ function persistPlayersSnapshot(room) {
         return;
     }
 
-    savePlayersSnapshot(room.game.idGame, Array.from(room.game.playersHistory.values())).catch(console.error);
+    const playerNames = Array.from(room.game.playersHistory.values(), (player) => player.name);
+    savePlayersSnapshot(room.game.idGame, playerNames).catch(console.error);
 }
 
 /**

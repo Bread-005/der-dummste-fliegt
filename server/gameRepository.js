@@ -49,13 +49,12 @@ async function saveRoundsSnapshot(idGame, rounds) {
  * actually changes: the game started, or a new player joined mid-game (as a spectator). Leaves the
  * `rounds` field untouched.
  * @param {string} idGame - The persistent id of the game.
- * @param {Array<{idPlayer: string, name: string}>} players - The full player roster as it stands
- *   now.
+ * @param {string[]} playerNames - The names of the full player roster as it stands now.
  * @returns {Promise<void>}
  */
-async function savePlayersSnapshot(idGame, players) {
+async function savePlayersSnapshot(idGame, playerNames) {
     await mongoClient.connect();
-    await gameHistoryCollection.updateOne({idGame}, {$set: {players}});
+    await gameHistoryCollection.updateOne({idGame}, {$set: {players: playerNames}});
 }
 
 /**
