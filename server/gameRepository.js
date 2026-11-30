@@ -6,7 +6,7 @@ const gameHistoryCollection = mongoClient.db("derDummsteFliegt").collection("gam
 
 /**
  * Creates a game's `gameHistory` document with all its fields already present in the desired
- * order (idGame, roomCode, startedAt, [settings], players, rounds, endedAt), called once when the
+ * order (idGame, roomCode, [settings], players, rounds, startedAt, endedAt), called once when the
  * host starts the game. Later updates only ever `$set` an already-existing field, so this initial
  * insert is what fixes the field order once and for all; any field added to the shape in the
  * future simply appears at the end. The `settings` field itself is left out of the document
@@ -23,10 +23,10 @@ async function createGameHistoryDocument(idGame, roomCode, settings) {
     await gameHistoryCollection.insertOne({
         idGame,
         roomCode,
-        startedAt: new Date(),
         ...(settings ? {settings} : {}),
         players: [],
         rounds: [],
+        startedAt: new Date(),
         endedAt: null,
     });
 }
